@@ -29,6 +29,27 @@ This repo is public. Write only what may be public here.
 - **Secret names:** `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TEAMS_SOCIAL_WEBHOOK_URL`.
 - **Read next:** `.claude/skills/publish-blog/SKILL.md` before touching a post, `docs/HANDOFF.md` for decisions.
 
+## The new site at a glance, since December 26, 2026
+
+[2026-12-26, Claude in the claude.ai app, cloud workspace] Section written because Manny asked for the new website, its tone and its brand to be documented in one place. The entries below carry the details and the sources.
+
+| | The old site | The new site |
+|---|---|---|
+| Message | "We engineer operational clarity" | "You already pay for the tools. Put them to work." The line under it says we tell you in writing if you don't need us. Never cut that line: any software vendor could run the headline alone |
+| For whom | Companies with 10 to 500 employees | Owner-led businesses, online or in person. No trade is the whole audience, and the site is not tied to West Michigan |
+| First step | A strategy session | The free Tools Check: one tool, 30 minutes, online, and one of five answers in writing |
+| Help after it | Corporate strategy, startup operations, AI automation | "You do it" (90-Day Plan), "We do it together" (Private Build Session, in person), "We do it for you" (Setup, then Monthly Care). The Owner Workshop beside them, in person, with a list and no date |
+| Pages | Three service pages and a founder page | `/tools-check/`, `/solutions/`, `/services/`, `/workshop/`, `/free-tools/`, `/about/` with the founder, `/schedule/`, `/industries/west-michigan/`, `/blog/`, `/terms/`, `/accessibility/`, each in English and Spanish |
+| Voice | Formal, for executives | Plain and owner first: the answer first, one thing to do, no shame, no scare. Spanish says "tú" |
+| Past work | Client figures | Told in words, with no figures and no client named in the text |
+| Booking | One page, in English | Dipriva Appointments and Dipriva Citas, one per language, open 30 days ahead, with the terms linked |
+| Access and terms | No page for either | An accessibility page and a terms page, in both languages. Every page has to pass an automatic WCAG 2.2 A and AA test before a change can merge |
+| Chat | Spoke for the old offer | Lea speaks for the Tools Check and the workshop, and hands money questions to a person |
+| Look | Navy, cream, Playfair Display | The same, on purpose. The words changed and the homepage got shorter. No photo |
+| Never on it | | A price, a promised result, a client figure, "10 to 500 employees", "strategy session", "2 business days" |
+
+**Tone and brand.** The `dipriva-brand` skill is the standard and wins over anything here. Service names never change: Tools Check is "Revisión de Herramientas Digitales", and the first mention in Spanish says "herramientas digitales".
+
 ## Direction: what the blog is about, since December 26, 2026
 
 [2026-12-26, Claude in the claude.ai app, cloud workspace] Section written because Manny asked for blog posts to follow the new direction from here on. Source: the brand standards he approved in December 2026 (the `dipriva-brand` skill, and `design/voice.md` in DiprivaOps). If this section and the skill disagree, the skill wins. The social repo's wiki carries the same direction for posts.
@@ -99,6 +120,7 @@ This repo is public. Write only what may be public here.
 
 ## Session log
 
+- [2026-12-26, Claude in the claude.ai app, cloud workspace] Added the at-a-glance table of the new site, because Manny asked for the new website, tone and brand to be documented. Checked it against the live homepage, `site/src/lib` and `git log`; the only open pull request is 37. No page changed.
 - [2026-12-26, Claude in the claude.ai app, cloud workspace] Published the two terms pages (pull request 50) after Manny approved them. Live check: 195 passed. Both addresses are in Microsoft Bookings too, and customers can now book up to 30 days ahead instead of 14, because 14 days left only four open days over the holidays. Manny approved the four settings and signed in himself; checked on both public pages.
 - [2026-12-26, Claude in the claude.ai app, cloud workspace] Added the Direction section and the same rules in the publishing skill, because Manny asked for blogs to follow the new direction. Checked this wiki against `git log` and the open PRs first. No page changed.
 - [2026-12-26, Claude in the claude.ai app, cloud workspace] Tested the whole site for people with disabilities and fixed what failed (hero motion and contrast, form messages, keyboard focus under the Book bar, zoom, chat, downloads), added the accessibility page and the automatic test, because Manny asked if the site is ready for them. Checked this wiki against `git log` and the open PRs first. Published the same day with his yes, through pull request 48, which also carries the old booking link fix of 47.
