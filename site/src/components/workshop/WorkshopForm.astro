@@ -1,8 +1,9 @@
 ---
 /**
  * The Owner Workshop list. Its request matches validateWorkshop in the dipriva-leads Worker
- * (dipriva-social, worker/leads): language, name, email, city, tool, source, website (hidden
- * field) and turnstileToken. Change both sides together.
+ * (growth-social, worker/leads): language, name, email, city, tool, followUp, source, website
+ * (hidden field) and turnstileToken. Change both sides together. The box starts unticked, and its
+ * words live in leadForm.json, because the Worker stores which wording a person agreed to.
  */
 import type { Lang } from '../../lib/copy';
 import { CONTACT_EMAIL, IS_PRODUCTION, paths } from '../../lib/site';
@@ -62,6 +63,11 @@ const messages = JSON.stringify({
         }
       </div>
     </fieldset>
+
+    <label class="pick">
+      <input type="checkbox" name="followUp" />
+      <span class="text-sm">{leadForm.copy.workshopConsent[lang]}</span>
+    </label>
 
     <!-- Hidden from people. Bots that fill it are dropped by the Worker. -->
     <div aria-hidden="true" class="absolute -left-[10000px] h-px w-px overflow-hidden">

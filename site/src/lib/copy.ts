@@ -68,7 +68,7 @@ export const copy = {
       body: 'The Owner Workshop is a working session in plain language. You bring the list of tools you pay for, and you leave with a written list of what to turn on first.',
       points: ['You work on your own tools.', 'No software pitch.', 'For owners and their managers.', 'You keep the list.'],
       cta: 'Tell me the next date',
-      note: 'In person. No date or city yet. We’ll write to you once, when both are set.',
+      note: 'In person. No date or city yet. We’ll write to you when both are set.',
       sheet: {
         title: 'Turn-On List',
         sample: 'Sample',
@@ -213,7 +213,7 @@ export const copy = {
       body: 'El Taller para Dueños de Negocio es una sesión de trabajo en lenguaje sencillo. Traes la lista de herramientas que pagas y te llevas una lista escrita de qué activar primero.',
       points: ['Trabajas con tus herramientas.', 'Sin venta de software.', 'Para dueños y sus gerentes.', 'La lista es tuya.'],
       cta: 'Avísame de la próxima fecha',
-      note: 'En persona. Todavía no hay fecha ni ciudad. Te escribiremos una sola vez, cuando las haya.',
+      note: 'En persona. Todavía no hay fecha ni ciudad. Te escribiremos cuando las haya.',
       sheet: {
         title: 'Lista de Activación',
         sample: 'Ejemplo',

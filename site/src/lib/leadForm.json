@@ -1,5 +1,5 @@
 {
-  "consentVersion": "2026-12-26-v2",
+  "consentVersion": "2026-12-27-v3",
   "replyBusinessDays": 1,
   "replyCutoffHour": 15,
   "replyTimeZone": "America/Detroit",
@@ -38,6 +38,10 @@
     "insightsConsent": {
       "en": "Send me Dipriva insights now and then. Unsubscribe anytime.",
       "es": "Envíame ideas de Dipriva de vez en cuando. Puedes darte de baja en cualquier momento."
+    },
+    "workshopConsent": {
+      "en": "Also send me emails about other ways you can help, like the free Tools Check. Unsubscribe anytime.",
+      "es": "Envíame también correos sobre otras formas en que pueden ayudarme, como la revisión gratuita. Puedes darte de baja en cualquier momento."
     },
     "notice": {
       "en": "We use your details to send your download and reply to your request.",
