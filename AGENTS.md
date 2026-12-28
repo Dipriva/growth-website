@@ -60,7 +60,7 @@ npm run check:a11y
 
 ## How a change goes live
 
-**By itself.** A merge to `main` that touches `site/` or `content/blog/` is live a few minutes later, so a merge is a publication and only Manny merges. A new English post is also shared on LinkedIn by `growth-social`. `main` is locked: every change needs a pull request and a green `build`.
+**By itself.** A merge to `main` that touches `site/` or `content/blog/` is live a few minutes later, so a merge is a publication. The checker, an automatic review, merges notes and blog posts when every check passes. Manny merges everything else. A new English post is also shared on LinkedIn by `growth-social`. `main` is locked: every change needs a pull request and a green `build`.
 
 **To go back:** in Cloudflare, open Workers & Pages, `dipriva-site`, Deployments, and roll back to the version before.
 
