@@ -41,7 +41,7 @@ export const GET: APIRoute = async () => {
     '- We do it for you: Setup and Monthly Care. Dipriva sets the tool up, trains the team and sends one page a month that shows how it is going.',
     '',
     '## Jobs for AI in a business',
-    `- [You have AI. Does it have a job?](${absolute(paths.guide.en)}): a business drawn as a floor plan with eight rooms: getting found, sales, orders and stock, on the job, customers, money, people and the owner’s desk. Each room shows one job for AI, what the owner already has for it, what gets set up together and what the owner decides. A person checks the work. Accounting stops at a draft for the owner’s accountant, and there is no legal or tax advice.`,
+    `- [You have AI. Does it have a job?](${absolute(paths.guide.en)}): a business drawn as a floor plan, team by team: marketing, sales, orders and inventory, operations, customer service, finance, HR and management, with IT under all of them. Each team shows one job for AI, what the owner already has for it, what gets set up together and what the owner decides. A person checks the work. Accounting stops at a draft for the owner’s accountant, and there is no legal or tax advice.`,
     '',
     '## Owner Workshop',
     `- [Owner Workshop](${absolute(paths.workshop.en)}): an in-person working session for business owners, in plain language. Owners work on their own tools and leave with a written list of what to turn on first. Dates, when set, are on the page.`,

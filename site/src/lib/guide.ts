@@ -1,6 +1,8 @@
 /**
- * The guide (/ai/ and /es/ia/): a business drawn as a floor plan. Each room shows one job for AI,
- * what the owner already has for it, what gets set up together and what the owner decides.
+ * The guide (/ai/ and /es/ia/): a business drawn as a floor plan, with a room for each team. Each
+ * team shows one job for AI, what the owner already has for it, what gets set up together and what
+ * the owner decides. Owners think in teams, so that is the word on the page: "team" in English and
+ * "área" in Spanish, because "equipo" also means equipment. In the code a team is still a room.
  *
  * The rule behind the page: the business is the star, not the AI. So it never lists what AI can do
  * for its own sake, and every example ends with the one thing that needs a person.
@@ -23,18 +25,20 @@ export const ROOM_BOXES = [
   [170, 6, 164, 92],
   [6, 98, 200, 92],
   [206, 98, 128, 92],
-  [6, 190, 128, 92],
-  [134, 190, 200, 92],
+  [6, 190, 200, 92],
+  [206, 190, 128, 92],
   [6, 282, 164, 92],
   [170, 282, 164, 92],
 ] as const;
 
-/** The room that is open when the page loads: Money. It shows at once that AI is more than a chat window. */
+/** The team that is open when the page loads: Finance. It shows at once that AI is more than a chat window. */
 export const OPEN_ROOM = 5;
 
 type Room = {
-  /** The room's own address, after the #. A link to one room can be sent to an owner, so it never changes. */
+  /** The team's own address, after the #. A link to one team can be sent to an owner, so it never changes. */
   id: string;
+  /** The address it had on the first day, when the page went room by room. It still opens the team. */
+  was?: string;
   name: string;
   title: string;
   body: string;
@@ -57,7 +61,7 @@ type Guide = {
     id: string;
     h2: string;
     body: string;
-    /** The name of the row of rooms, for screen readers. */
+    /** The name of the row of teams, for screen readers. */
     label: string;
     door: string;
     base: { name: string; body: string };
@@ -123,19 +127,19 @@ export const guide: Record<Lang, Guide> = {
     meta: {
       title: 'You Have AI. Does It Have a Job? | Dipriva',
       description:
-        'Walk through your business room by room, from sales to your accountant’s folder. See one job for AI in each, what you already have, and what you decide.',
+        'Walk through your business team by team, from sales to your accountant’s folder. See one job for AI in each, what you already have, and what you decide.',
     },
-    crumb: 'AI, room by room',
+    crumb: 'AI, team by team',
     line: 'A guide for business owners, in plain language',
     h1: ['You have AI. ', 'Does\u00a0it\u00a0have a\u00a0job?'],
-    sub: 'Give it one. Here is your business as a floor plan. Each room shows one job for AI, what you already have for it, and what stays in your hands.',
+    sub: 'Give it one. Here is your business as a floor plan, team by team. Each one shows a job for AI, what you already have for it, and what stays in your hands.',
     plan: {
       id: 'plan',
-      h2: 'Your business, room by room.',
-      body: 'Open a room. Every job starts with the tools you already pay for. Tick the ones you’d want done and your list fills in below.',
-      label: 'Rooms in your business',
+      h2: 'Your business, team by team.',
+      body: 'Open a team, even if that team is just you. Every job starts with the tools you already pay for. Tick the ones you’d want done and your list fills in below.',
+      label: 'Teams in your business',
       door: 'Customers come in here',
-      base: { name: 'Foundation', body: 'logins, plans, files and safety' },
+      base: { name: 'IT', body: 'logins, plans, files and safety' },
       note: 'These are examples, with made-up details. What your tools can do depends on which ones you have and the plan you pay for.',
     },
     labels: {
@@ -144,7 +148,7 @@ export const guide: Record<Lang, Guide> = {
       needs: 'Needs you',
       pick: 'Tick the jobs you’d want done here.',
       you: 'You',
-      next: 'Next room',
+      next: 'Next team',
       back: 'Back to the plan',
       one: '1 job on your list.',
       many: '{n} jobs on your list.',
@@ -152,8 +156,9 @@ export const guide: Record<Lang, Guide> = {
     },
     rooms: [
       {
-        id: 'found',
-        name: 'Getting found',
+        id: 'marketing',
+        was: 'found',
+        name: 'Marketing',
         title: 'The same facts everywhere.',
         body: 'AI reads your website, your Google listing and your social pages side by side and marks what doesn’t match. You say which one is right.',
         rows: [
@@ -203,7 +208,7 @@ export const guide: Record<Lang, Guide> = {
       },
       {
         id: 'orders',
-        name: 'Orders and stock',
+        name: 'Orders and inventory',
         title: 'One ticket for every order.',
         body: 'Orders come by text, by phone and on paper. AI turns each one into the same ticket and marks what’s missing before anyone starts.',
         rows: ['Texts, calls and a notebook', 'One order form, the same for everyone', 'A filled-in ticket for each order', 'What you confirm with the customer'],
@@ -215,8 +220,9 @@ export const guide: Record<Lang, Guide> = {
         jobs: ['Turn every order into one ticket', 'Keep the reorder list up to date', 'Track parts and packages in one place', 'Compare supplier prices'],
       },
       {
-        id: 'jobs',
-        name: 'On the job',
+        id: 'operations',
+        was: 'jobs',
+        name: 'Operations',
         title: 'A report from your own voice.',
         body: 'Record one minute on your phone before you drive off. AI writes the report for your file and a short note for the customer.',
         rows: ['A phone that records', 'A report laid out the way you like it', 'The report and a customer note, in English or Spanish', 'What the customer sees'],
@@ -228,8 +234,9 @@ export const guide: Record<Lang, Guide> = {
         jobs: ['Write the job report from your voice', 'Plan the week’s schedule', 'Sum up a long bid document', 'Keep track of truck and equipment service'],
       },
       {
-        id: 'customers',
-        name: 'Customers',
+        id: 'customer-service',
+        was: 'customers',
+        name: 'Customer service',
         title: 'Monday’s inbox, already sorted.',
         body: 'AI sorts the weekend’s email into three piles by your rules and drafts the easy replies. The hard ones go on top, for you.',
         rows: [
@@ -246,8 +253,9 @@ export const guide: Record<Lang, Guide> = {
         jobs: ['Sort the Monday inbox', 'Turn voicemails into a call-back list', 'Keep a list of renewals coming up', 'Ask customers for missing paperwork'],
       },
       {
-        id: 'money',
-        name: 'Money',
+        id: 'finance',
+        was: 'money',
+        name: 'Finance',
         title: 'Ready for your accountant.',
         body: 'Your invoicing and bank tools do the math. AI puts the reports your accountant asks for in one place, marks what’s missing and writes the cover page.',
         rows: [
@@ -275,8 +283,9 @@ export const guide: Record<Lang, Guide> = {
         ],
       },
       {
-        id: 'people',
-        name: 'People',
+        id: 'hr',
+        was: 'people',
+        name: 'HR',
         title: 'Training that stays written.',
         body: 'Explain a task once, out loud. AI writes the steps in English and Spanish. You correct them, and the next new hire reads the same page.',
         rows: ['What you know by heart', 'One page per task, all in one folder', 'The steps, in English and Spanish', 'When the steps are right, and who learns them'],
@@ -296,8 +305,9 @@ export const guide: Record<Lang, Guide> = {
         ],
       },
       {
-        id: 'desk',
-        name: 'Your desk',
+        id: 'management',
+        was: 'desk',
+        name: 'Management',
         title: 'Your week on one page.',
         body: 'Four tools send you four reports. AI puts the few numbers you watch on one page and says where each one came from.',
         rows: ['Four tools with four reports', 'The few numbers you want to see every week', 'One page every Monday, with the source of each number', 'What to do about it'],
@@ -317,7 +327,7 @@ export const guide: Record<Lang, Guide> = {
     ],
     base: {
       id: 'foundation',
-      h2: 'Six questions hold up every room.',
+      h2: 'Six questions hold up every team.',
       body: 'We go through them with you before AI gets a job. If one has no answer yet, that’s where we start.',
       questions: [
         { q: 'What job does it do every week?', a: 'One job, with a name. “Helping out” isn’t one.' },
@@ -340,7 +350,7 @@ export const guide: Record<Lang, Guide> = {
         ],
         added: { label: 'New tools added', value: 'None' },
       },
-      pick: 'Jobs for the foundation. Tick these too.',
+      pick: 'Jobs for IT, the base under every team. Tick these too.',
       jobs: ['Find the tools you pay for twice', 'Write down who can sign in to each account', 'Decide where the work is saved', 'Write down what AI never sees'],
     },
     list: {
@@ -350,7 +360,7 @@ export const guide: Record<Lang, Guide> = {
       title: 'My list',
       pick: 'Which one goes first?',
       first: 'Start here',
-      empty: 'Nothing on it yet. Open a room and tick a job.',
+      empty: 'Nothing on it yet. Open a team and tick a job.',
       open: 'Open the plan',
       copy: 'Copy my list',
       copied: 'Copied. Paste it into a note or a message to yourself.',
@@ -400,10 +410,10 @@ export const guide: Record<Lang, Guide> = {
     plan: {
       id: 'plano',
       h2: 'Tu negocio, área por área.',
-      body: 'Abre un área. Todo empieza con las herramientas digitales que ya pagas. Marca los trabajos que quieras resolver y tu lista se arma abajo.',
+      body: 'Abre un área, aunque esa área seas solo tú. Todo empieza con las herramientas digitales que ya pagas. Marca los trabajos que quieras resolver y tu lista se arma abajo.',
       label: 'Áreas de tu negocio',
       door: 'Por aquí entran tus clientes',
-      base: { name: 'Cimientos', body: 'accesos, planes, archivos y cuidados' },
+      base: { name: 'Tecnología', body: 'accesos, planes, archivos y cuidados' },
       note: 'Son ejemplos, con datos inventados. Lo que pueden hacer tus herramientas depende de cuáles tienes y del plan que pagas.',
     },
     labels: {
@@ -420,8 +430,9 @@ export const guide: Record<Lang, Guide> = {
     },
     rooms: [
       {
-        id: 'encontrarte',
-        name: 'Que te encuentren',
+        id: 'marketing',
+        was: 'encontrarte',
+        name: 'Marketing',
         title: 'Los mismos datos en todas partes.',
         body: 'La IA compara tu página web, tu perfil de Google y tus redes, y marca lo que no coincide. Tú dices cuál es el dato correcto.',
         rows: [
@@ -488,8 +499,9 @@ export const guide: Record<Lang, Guide> = {
         ],
       },
       {
-        id: 'trabajo',
-        name: 'En el trabajo',
+        id: 'operaciones',
+        was: 'trabajo',
+        name: 'Operaciones',
         title: 'Un reporte con tu propia voz.',
         body: 'Graba un minuto en tu teléfono antes de irte. La IA escribe el reporte para tu archivo y una nota corta para el cliente.',
         rows: ['Un teléfono que graba', 'Un reporte con el formato que te gusta', 'El reporte y una nota para el cliente, en español o en inglés', 'Lo que ve el cliente'],
@@ -506,8 +518,9 @@ export const guide: Record<Lang, Guide> = {
         ],
       },
       {
-        id: 'clientes',
-        name: 'Clientes',
+        id: 'servicio-al-cliente',
+        was: 'clientes',
+        name: 'Servicio al cliente',
         title: 'El correo del lunes, ya clasificado.',
         body: 'La IA separa el correo del fin de semana en tres grupos, según tus reglas, y redacta las respuestas fáciles. Las difíciles quedan arriba, para ti.',
         rows: [
@@ -529,8 +542,9 @@ export const guide: Record<Lang, Guide> = {
         ],
       },
       {
-        id: 'dinero',
-        name: 'Dinero',
+        id: 'finanzas',
+        was: 'dinero',
+        name: 'Finanzas',
         title: 'Listo para tu contador.',
         body: 'Tu programa de facturación y tu banco hacen las cuentas. La IA reúne los reportes que pide tu contador, marca lo que falta y escribe la portada.',
         rows: [
@@ -558,8 +572,9 @@ export const guide: Record<Lang, Guide> = {
         ],
       },
       {
-        id: 'equipo',
-        name: 'Tu equipo',
+        id: 'recursos-humanos',
+        was: 'equipo',
+        name: 'Recursos humanos',
         title: 'Lo que enseñas queda por escrito.',
         body: 'Explica una tarea una vez, en voz alta. La IA escribe los pasos en español y en inglés. Tú los corriges, y la próxima persona que contrates lee la misma página.',
         rows: ['Lo que sabes de memoria', 'Una página por tarea, todas en una carpeta', 'Los pasos, en español y en inglés', 'Cuándo están bien los pasos, y quién los aprende'],
@@ -579,8 +594,9 @@ export const guide: Record<Lang, Guide> = {
         ],
       },
       {
-        id: 'escritorio',
-        name: 'Tu escritorio',
+        id: 'gerencia',
+        was: 'escritorio',
+        name: 'Gerencia',
         title: 'Tu semana en una página.',
         body: 'Cuatro herramientas te envían cuatro reportes. La IA pone en una página los pocos números que miras y dice de dónde salió cada uno.',
         rows: [
@@ -628,7 +644,7 @@ export const guide: Record<Lang, Guide> = {
         ],
         added: { label: 'Herramientas nuevas', value: 'Ninguna' },
       },
-      pick: 'Trabajos para los cimientos. Márcalos también.',
+      pick: 'Trabajos para tecnología, la base de todas las áreas. Márcalos también.',
       jobs: [
         'Encontrar las herramientas que pagas dos veces',
         'Anotar quién puede entrar a cada cuenta',

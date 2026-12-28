@@ -1,5 +1,5 @@
 /**
- * The floor plan on /ai/ and /es/ia/. The rooms work as tabs, the ticked jobs fill a list, and the
+ * The floor plan on /ai/ and /es/ia/, a room for each team. The rooms work as tabs, the ticked jobs fill a list, and the
  * list can be copied. Without this script every room is open and every link still goes to its place.
  *
  * Nothing here is stored or sent, and no analytics event says what someone ticked. The page promises
@@ -82,7 +82,8 @@ function init(root: HTMLElement) {
     bring(panels[open]);
   });
 
-  const asked = () => tabs.findIndex((tab) => tab.hash === window.location.hash);
+  // The address in the bar, or the one the team had on the first day.
+  const asked = () => tabs.findIndex((tab) => [tab.hash, `#${tab.dataset.was}`].includes(window.location.hash));
   const land = (room: number) => {
     show(room);
     panels[room].scrollIntoView({ block: 'start' });
