@@ -265,7 +265,7 @@ export const guide: Record<Lang, Guide> = {
           ],
           needs: 'Two card payments have no receipt. What were they for?',
         },
-        note: 'We put your records in order. Your accountant decides what’s right and gives the tax advice.',
+        note: 'This gets your records in order. Your accountant decides what’s right and gives the tax advice.',
         jobs: [
           'Get the month ready for your accountant',
           'Follow up on late invoices',
@@ -382,7 +382,7 @@ export const guide: Record<Lang, Guide> = {
       ],
       promise: 'We tell you in writing if you don’t need us.',
       limits:
-        'Some things we leave to others: legal and tax advice, credit questions and security reviews. We put your records in order, and your lawyer and your accountant take it from there.',
+        'Some things we leave to others: legal and tax advice, credit questions and security reviews. We help you get your records ready, and your lawyer and your accountant take it from there.',
     },
     closing: { h2: 'Pick one job. We’ll look at the tool together.', body: 'Bring the job you’d hand over first. 30 minutes, online, and the answer in writing.' },
   },
@@ -548,7 +548,7 @@ export const guide: Record<Lang, Guide> = {
           ],
           needs: 'Dos pagos con tarjeta no tienen recibo. ¿De qué fueron?',
         },
-        note: 'Nosotros ponemos tus papeles en orden. Tu contador decide qué está bien y te asesora con los impuestos.',
+        note: 'Así tus papeles quedan en orden. Tu contador decide qué está bien y te asesora con los impuestos.',
         jobs: [
           'Dejar el mes listo para tu contador',
           'Dar seguimiento a las facturas atrasadas',
@@ -675,7 +675,7 @@ export const guide: Record<Lang, Guide> = {
       ],
       promise: 'Te decimos por escrito si no nos necesitas.',
       limits:
-        'Hay cosas que dejamos a otros: la asesoría legal y de impuestos, los temas de crédito y las revisiones de seguridad. Nosotros ponemos tus papeles en orden, y tu abogado y tu contador siguen desde ahí.',
+        'Hay cosas que dejamos a otros: la asesoría legal y de impuestos, los temas de crédito y las revisiones de seguridad. Te ayudamos a tener tus papeles listos, y tu abogado y tu contador siguen desde ahí.',
     },
     closing: { h2: 'Elige un trabajo. Vemos la herramienta juntos.', body: 'Trae el trabajo que le darías primero. 30 minutos, en línea, y la respuesta por escrito.' },
   },
