@@ -1,0 +1,272 @@
+---
+/**
+ * The guide, /ai/ and /es/ia/: "You have AI. Does it have a job?" An owner walks through the business
+ * as a floor plan, ticks the jobs worth handing over, and leaves with one to start with.
+ *
+ * The words, and what stays off this page, are in src/lib/guide.ts. The addresses are printed on
+ * paper and sent to owners, the ones of the rooms too (#money, #dinero), so they never change.
+ */
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import FloorPlan from '../guide/FloorPlan.astro';
+import JobPicks from '../guide/JobPicks.astro';
+import RoomSheet from '../guide/RoomSheet.astro';
+import Closing from '../parts/Closing.astro';
+import PageHero from '../parts/PageHero.astro';
+import Waves from '../parts/Waves.astro';
+import type { Lang } from '../../lib/copy';
+import { OPEN_ROOM, guide } from '../../lib/guide';
+import { breadcrumbs, paths, webPage } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = guide[lang];
+const t = c.labels;
+const path = paths.guide[lang];
+const words = { one: t.one, many: t.many, text: c.list.text, copied: c.list.copied, failed: c.list.failed };
+const schema = [webPage(path, c.meta, lang), breadcrumbs(lang, [{ label: c.crumb, path }])];
+---
+
+<Base
+  lang={lang}
+  title={c.meta.title}
+  description={c.meta.description}
+  alternate={paths.guide}
+  ogImage={lang === 'es' ? '/og-guide-es.png' : '/og-guide.png'}
+  schema={schema}
+>
+  <PageHero lang={lang} id="guide-title" crumbs={[{ label: c.crumb }]} line={c.line} h1={c.h1} sub={c.sub} />
+
+  <div data-guide data-open={OPEN_ROOM} data-words={JSON.stringify(words)}>
+    <section class="pt-10 pb-14 lg:pt-14 lg:pb-20" aria-labelledby="plan-title">
+      <div class="container-x">
+        <h2 id="plan-title" class="h2 !text-[clamp(2rem,3.6vw,2.9rem)]">{c.plan.h2}</h2>
+        <p class="lede mt-3.5 max-w-[96ch]">{c.plan.body}</p>
+
+        <div class="mt-7 grid gap-10 lg:mt-9 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-12 xl:gap-16">
+          <div class="self-start lg:sticky lg:top-24"><FloorPlan lang={lang} /></div>
+          <div class="min-w-0">
+            <div class="grid gap-20">
+              {c.rooms.map((_, i) => <RoomSheet lang={lang} index={i} />)}
+            </div>
+            <div class="js-only">
+              <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 border-t border-line pt-6">
+                <button type="button" class="btn btn-ghost" data-next>
+                  <span>{t.next}: <span data-next-name></span></span>
+                  <Icon name="arrow" size={18} class="arrow" />
+                </button>
+                <a href={`#${c.plan.id}`} class="link-arrow lg:hidden">{t.back}</a>
+                <p class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span role="status" data-status></span>
+                  <a href={`#${c.list.id}`} class="link-arrow" data-see hidden>{t.see}</a>
+                </p>
+              </div>
+            </div>
+            <p class="mt-6 max-w-[62ch] text-[0.95rem] leading-relaxed text-muted">{c.plan.note}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id={c.base.id} class="pb-16 lg:pb-24" aria-labelledby="base-title">
+      <div class="container-x">
+        <div class="band relative overflow-hidden rounded-[32px] px-6 pt-10 pb-20 sm:px-10 lg:px-16 lg:pt-16 lg:pb-24">
+          <Waves />
+          <div class="relative grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-16 xl:gap-20">
+            <div>
+              <h2 id="base-title" class="h2 reveal max-w-[18ch]">{c.base.h2}</h2>
+              <p class="lede reveal mt-5 max-w-[50ch]" style="--d: 60ms">{c.base.body}</p>
+              <ol class="mt-8 border-b border-line">
+                {
+                  c.base.questions.map((item, i) => (
+                    <li class="reveal border-t border-line py-4" style={`--d: ${i * 40}ms`}>
+                      <h3 class="font-display text-[1.24rem] leading-snug font-semibold">
+                        {i + 1}. {item.q}
+                      </h3>
+                      <p class="mt-1 leading-normal text-muted">{item.a}</p>
+                    </li>
+                  ))
+                }
+              </ol>
+              <p class="mt-5 text-[0.95rem] text-muted">{c.base.coverage}</p>
+            </div>
+            <div class="self-center">
+              <h3 class="reveal font-display text-[1.6rem] leading-tight font-semibold">{c.base.card.h3}</h3>
+              <p class="reveal mt-3 leading-relaxed text-muted">{c.base.card.body}</p>
+              <figure class="bill reveal mt-7 rounded-[18px] p-6 sm:p-7" style="--d: 80ms">
+                <figcaption class="flex items-start justify-between gap-4">
+                  <span class="flex items-start gap-3">
+                    <span class="grid size-7 shrink-0 place-content-center rounded-lg bg-[#2f4059] font-display text-base leading-none font-semibold text-[#f5f5dc]" aria-hidden="true">D</span>
+                    <span class="font-display text-[1.25rem] leading-snug font-semibold">{c.base.card.title}</span>
+                  </span>
+                  <span class="shrink-0 pt-1 text-[0.82rem] text-muted">{t.sample}</span>
+                </figcaption>
+                <dl class="mt-4">
+                  {
+                    c.base.card.rows.map((row) => (
+                      <div class="border-t border-line py-3">
+                        <dt class="font-semibold">{row.cut ? <s>{row.tool}</s> : row.tool}</dt>
+                        <dd class="leading-snug text-muted">{row.verdict}</dd>
+                      </div>
+                    ))
+                  }
+                  <div class="flex items-baseline justify-between gap-4 border-t-2 border-ink pt-3.5">
+                    <dt class="font-semibold">{c.base.card.added.label}</dt>
+                    <dd class="font-display text-[1.25rem] font-semibold italic">{c.base.card.added.value}</dd>
+                  </div>
+                </dl>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="reveal mt-9"><JobPicks legend={c.base.pick} jobs={c.base.jobs} room={c.plan.base.name} wide /></div>
+      </div>
+    </section>
+
+    <section id={c.list.id} class="js-only -scroll-mt-6 bg-surface py-16 lg:py-24" aria-labelledby="list-title">
+      <div class="container-x grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-20">
+        <div>
+          <h2 id="list-title" class="h2 max-w-[14ch]">{c.list.h2}</h2>
+          <p class="lede mt-5 max-w-[44ch]">{c.list.body}</p>
+          <p class="mt-4 max-w-[48ch] text-[0.95rem] leading-relaxed text-muted">{c.list.note}</p>
+        </div>
+        <div class="card p-6 shadow-[var(--shadow)] sm:p-8">
+          <p class="flex items-center gap-3 font-display text-[1.45rem] leading-tight font-semibold">
+            <span class="grid size-8 shrink-0 place-content-center rounded-[9px] bg-brand text-base leading-none text-on-brand" aria-hidden="true">D</span>
+            {c.list.title}
+          </p>
+          <p class="mt-5 border-t border-line pt-5 leading-relaxed text-muted" data-empty>
+            {c.list.empty}{' '}<a href={`#${c.plan.id}`} class="font-semibold text-ink underline underline-offset-4 hover:no-underline">{c.list.open}</a>
+          </p>
+          <div data-filled hidden>
+            <fieldset class="mt-5 border-t border-line pt-5">
+              <legend class="float-left mb-3 w-full font-semibold">{c.list.pick}</legend>
+              <ul class="clear-both space-y-2" data-rows></ul>
+            </fieldset>
+            <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <button type="button" class="btn btn-primary" data-copy>{c.list.copy}</button>
+              <p class="text-[0.95rem] leading-snug" role="status" data-copied></p>
+            </div>
+          </div>
+          <template data-row>
+            <li>
+              <label class="mine">
+                <input type="radio" name="first-job" autocomplete="off" />
+                <span class="leading-snug font-medium" data-row-job></span>
+                <span class="first text-[0.85rem] font-semibold">{c.list.first}</span>
+                <span class="where text-[0.85rem]" data-row-room></span>
+              </label>
+            </li>
+          </template>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="pt-20 lg:pt-28" aria-labelledby="help-title">
+    <div class="container-x">
+      <h2 id="help-title" class="h2 reveal max-w-[22ch]">{c.help.h2}</h2>
+      <ul class="reveal mt-9 grid gap-px overflow-hidden rounded-[20px] border border-line bg-line md:grid-cols-3">
+        {
+          c.help.items.map((item) => (
+            <li class="flex flex-col bg-paper-raised p-6 sm:p-7">
+              <h3 class="font-display text-[1.45rem] leading-tight font-semibold">{item.title}</h3>
+              <p class="mt-3 leading-relaxed text-muted">{item.body}</p>
+              <p class="mt-auto pt-5">
+                <a href={paths[item.to][lang]} class="link-arrow">{item.link}</a>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="reveal mt-11 max-w-[34ch] font-display text-[clamp(1.5rem,2.4vw,2rem)] leading-snug font-medium italic">{c.help.promise}</p>
+      <p class="reveal mt-4 max-w-[66ch] leading-relaxed text-muted">{c.help.limits}</p>
+    </div>
+  </section>
+
+  <Closing lang={lang} id="closing-title" h2={c.closing.h2} body={c.closing.body} />
+</Base>
+
+<script>
+  import '../../scripts/guide';
+</script>
+
+<style>
+  /* Paper stays paper: the same cream sheet on the navy card in both themes. */
+  .bill {
+    --ink: #2f4059;
+    --muted: #4e5d74;
+    --line: rgb(47 64 89 / 0.16);
+    background: #fafaea;
+    color: #2f4059;
+  }
+  .bill s {
+    text-decoration-thickness: 2px;
+  }
+  .mine {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 3px 12px;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .mine:hover {
+    border-color: var(--line-strong);
+  }
+  .mine input {
+    width: 16px;
+    height: 16px;
+    translate: 0 2px;
+    accent-color: var(--brand);
+  }
+  .mine .where,
+  .mine .first {
+    grid-column: 2;
+  }
+  @media (min-width: 640px) {
+    .mine {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+    .mine .where,
+    .mine .first {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+  .mine .where {
+    color: var(--muted);
+  }
+  .mine .first {
+    display: none;
+  }
+  .mine:has(input:checked) {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--on-brand);
+  }
+  .mine:has(input:checked) input {
+    accent-color: var(--on-brand);
+  }
+  .mine:has(input:checked) .where {
+    display: none;
+  }
+  .mine:has(input:checked) .first {
+    display: inline;
+  }
+  .mine:has(input:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .mine input:focus-visible {
+    outline: none;
+  }
+</style>

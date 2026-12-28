@@ -161,6 +161,9 @@ if (redirects) {
     ['/strategy?utm_source=linkedin', 301, '/strategy/?utm_source=linkedin'],
     ['/startup', 301, '/startup/'],
     ['/ai-automation', 301, '/ai-automation/'],
+    // Printed on paper and said out loud without the last slash.
+    ['/ai', 301, '/ai/'],
+    ['/es/ia', 301, '/es/ia/'],
     ['/schedule', 301, '/schedule/'],
     ['/calendar', 301, '/schedule/'],
     ['/privacy', 301, '/privacy/'],

@@ -37,6 +37,8 @@ export const paths = {
   services: { en: '/services/', es: '/es/servicios/' },
   workshop: { en: '/workshop/', es: '/es/taller/' },
   freeTools: { en: '/free-tools/', es: '/es/recursos-gratis/' },
+  /** The guide to jobs for AI. Said out loud, printed on paper and sent to owners, so it never changes. */
+  guide: { en: '/ai/', es: '/es/ia/' },
   accessibility: { en: '/accessibility/', es: '/es/accesibilidad/' },
   terms: { en: '/terms/', es: '/es/terminos/' },
   /** Where the unsubscribe link in our emails lands. Written into every email, so it never changes. */

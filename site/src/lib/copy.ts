@@ -63,6 +63,8 @@ export const copy = {
       h2: 'If you want help after that, you choose how much.',
       link: 'See all three solutions',
     },
+    /** The way into the guide, on the homepage and on the Solutions page. */
+    guide: { line: 'You have AI. Does it have a job?', link: 'See a job for each part of your business' },
     workshop: {
       h2: 'Learn your tools in a room with other owners.',
       body: 'The Owner Workshop is a working session in plain language. You bring the list of tools you pay for, and you leave with a written list of what to turn on first.',
@@ -131,7 +133,7 @@ export const copy = {
       solutionsTitle: 'Solutions',
       companyTitle: 'Company',
       contactTitle: 'Contact',
-      company: { about: 'About', workshop: 'Workshop', blog: 'Blog', freeTools: 'Free worksheets', westMichigan: 'West Michigan', privacy: 'Privacy' },
+      company: { about: 'About', workshop: 'Workshop', guide: 'AI, room by room', blog: 'Blog', freeTools: 'Free worksheets', westMichigan: 'West Michigan', privacy: 'Privacy' },
       operatedBy: 'Dipriva Consulting Group is operated by',
       analytics: 'Analytics preferences',
       accessibility: 'Accessibility',
@@ -208,6 +210,7 @@ export const copy = {
       h2: 'Si quieres ayuda después, tú decides cuánta.',
       link: 'Mira las tres soluciones',
     },
+    guide: { line: 'Ya tienes IA. ¿Qué trabajo hace?', link: 'Mira un trabajo para cada área de tu negocio' },
     workshop: {
       h2: 'Aprende a usar tus herramientas junto a otros dueños.',
       body: 'El Taller para Dueños de Negocio es una sesión de trabajo en lenguaje sencillo. Traes la lista de herramientas que pagas y te llevas una lista escrita de qué activar primero.',
@@ -276,7 +279,7 @@ export const copy = {
       solutionsTitle: 'Soluciones',
       companyTitle: 'Empresa',
       contactTitle: 'Contacto',
-      company: { about: 'Nosotros', workshop: 'Taller', blog: 'Blog', freeTools: 'Hojas gratuitas', westMichigan: 'West Michigan', privacy: 'Privacidad' },
+      company: { about: 'Nosotros', workshop: 'Taller', guide: 'IA, área por área', blog: 'Blog', freeTools: 'Hojas gratuitas', westMichigan: 'West Michigan', privacy: 'Privacidad' },
       operatedBy: 'Dipriva Consulting Group es operada por',
       analytics: 'Preferencias de analítica',
       accessibility: 'Accesibilidad',

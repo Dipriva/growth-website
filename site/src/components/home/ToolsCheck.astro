@@ -1,5 +1,5 @@
 ---
-/** The navy Tools Check card with the five answers, then the three ways to get help. */
+/** The navy Tools Check card with the five answers, the three ways to get help, and the way into the guide. */
 import Icon from '../Icon.astro';
 import Actions from '../parts/Actions.astro';
 import Waves from '../parts/Waves.astro';
@@ -54,5 +54,12 @@ const t = copy[lang];
       </a>
     </div>
     <div class="reveal mt-6"><Ways lang={lang} /></div>
+    <p class="reveal mt-9 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+      <span class="font-display text-[clamp(1.35rem,2.1vw,1.75rem)] leading-snug font-medium italic">{t.guide.line}</span>
+      <a href={paths.guide[lang]} class="link-arrow">
+        {t.guide.link}
+        <Icon name="arrow" size={16} class="arrow" />
+      </a>
+    </p>
   </div>
 </section>
