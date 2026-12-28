@@ -43,8 +43,9 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      // Keep noindexed pages (404, private intake forms, social profile pages) out of the sitemap.
-      filter: (page) => !['/404', '/client_form/', '/es/formulario-de-cliente/', '/instagram/', '/facebook/'].some((p) => page.includes(p)),
+      // Keep noindexed pages (404, private intake forms, social profile pages, the unsubscribe pages) out of the sitemap.
+      filter: (page) =>
+        !['/404', '/client_form/', '/es/formulario-de-cliente/', '/instagram/', '/facebook/', '/stop-emails/', '/es/no-mas-correos/'].some((p) => page.includes(p)),
       i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } },
       // Real lastmod for blog posts from frontmatter; other pages stay unset
       // rather than claiming a change date the build cannot prove.

@@ -25,6 +25,8 @@ interface Props {
   noindex?: boolean;
   /** Pages whose main action is a form hide the floating schedule button. */
   hideMobileCta?: boolean;
+  /** The address holds one person's code (the unsubscribe link): no analytics here, and no other site or page is told the address. */
+  privateAddress?: boolean;
 }
 
 const {
@@ -38,6 +40,7 @@ const {
   schema = [],
   noindex = false,
   hideMobileCta = false,
+  privateAddress = false,
 } = Astro.props;
 const robots = IS_PRODUCTION && !noindex ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';
 const t = copy[lang];
@@ -73,6 +76,7 @@ const speculation = {
       )
     }
     <meta name="robots" content={robots} />
+    {privateAddress && <meta name="referrer" content="no-referrer" />}
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f5f5dc" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121a25" media="(prefers-color-scheme: dark)" />
@@ -116,7 +120,7 @@ const speculation = {
   </head>
   <body class="min-h-dvh bg-paper text-ink">
     <a class="skip-link" href="#main">{t.nav.skip}</a>
-    <Consent lang={lang} />
+    <Consent lang={lang} analytics={!privateAddress} />
     {
       !IS_PRODUCTION && (
         <div class="bg-band text-on-band text-center text-[0.8rem] font-medium tracking-wide py-2 px-4" role="note">

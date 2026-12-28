@@ -63,6 +63,8 @@ const headers = [
   '  X-Robots-Tag: noindex, nofollow, noarchive',
   '  Referrer-Policy: no-referrer',
   '',
+  // The address of these two holds one person's code, so it is never passed on.
+  ...['/stop-emails/*', '/es/no-mas-correos/*'].flatMap((p) => [p, '  X-Robots-Tag: noindex, nofollow, noarchive', '  Referrer-Policy: no-referrer', '']),
   '/client_form/*',
   '  X-Robots-Tag: noindex, nofollow',
   '',
