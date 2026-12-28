@@ -1,6 +1,6 @@
 ---
 /**
- * The business as a floor plan. The walls are a drawing; the rooms are links laid over it, so the
+ * The business as a floor plan, a room for each team. The walls are a drawing; the rooms are links laid over it, so the
  * words stay real text. Without the script a room link goes to its sheet further down the page.
  * With it (src/scripts/guide.ts) the rooms work as tabs and the open one fills in navy.
  */
@@ -20,7 +20,7 @@ const place = ([x, y, w, h]: readonly [number, number, number, number]) =>
 
 const outer = 'M66 6H6V374H334V6H96';
 const inner =
-  'M6 98H36M60 98H250M274 98H334M6 190H56M80 190H240M264 190H334M6 282H36M60 282H270M294 282H334M170 6V34M170 58V98M206 98V128M206 152V190M134 190V220M134 244V282M170 282V312M170 336V374';
+  'M6 98H36M60 98H250M274 98H334M6 190H56M80 190H240M264 190H334M6 282H36M60 282H270M294 282H334M170 6V34M170 58V98M206 98V128M206 152V220M206 244V282M170 282V312M170 336V374';
 // The swing of the door into each room. Sales has none: you walk in from the front.
 const doors = [
   'M66 6V36A30 30 0 0 0 96 6',
@@ -51,6 +51,7 @@ const doors = [
             class="room absolute flex items-end font-display font-semibold"
             style={place(ROOM_BOXES[i])}
             data-name={room.name}
+            data-was={room.was}
             data-other={other.rooms[i].id}
           >
             {doors[i] && (

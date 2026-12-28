@@ -64,7 +64,7 @@ export const copy = {
       link: 'See all three solutions',
     },
     /** The way into the guide, on the homepage and on the Solutions page. */
-    guide: { line: 'You have AI. Does it have a job?', link: 'See a job for each part of your business' },
+    guide: { line: 'You have AI. Does it have a job?', link: 'See a job for each team in your business' },
     workshop: {
       h2: 'Learn your tools in a room with other owners.',
       body: 'The Owner Workshop is a working session in plain language. You bring the list of tools you pay for, and you leave with a written list of what to turn on first.',
@@ -133,7 +133,7 @@ export const copy = {
       solutionsTitle: 'Solutions',
       companyTitle: 'Company',
       contactTitle: 'Contact',
-      company: { about: 'About', workshop: 'Workshop', guide: 'AI, room by room', blog: 'Blog', freeTools: 'Free worksheets', westMichigan: 'West Michigan', privacy: 'Privacy' },
+      company: { about: 'About', workshop: 'Workshop', guide: 'AI, team by team', blog: 'Blog', freeTools: 'Free worksheets', westMichigan: 'West Michigan', privacy: 'Privacy' },
       operatedBy: 'Dipriva Consulting Group is operated by',
       analytics: 'Analytics preferences',
       accessibility: 'Accessibility',
