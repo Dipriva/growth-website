@@ -1,6 +1,6 @@
 /**
- * The Owner Workshop list. One step: name, city, email, the tool and the language. The request
- * body matches validateWorkshop in the dipriva-leads Worker. The spam check loads when someone
+ * The Owner Workshop list. One step: name, city, email, the tool, the language and one box for
+ * other emails, unticked. The request body matches validateWorkshop in the dipriva-leads Worker. The spam check loads when someone
  * starts to fill the form in, so visitors who only read the page never load it. With no endpoint
  * (a test build) the form validates and shows the thank-you line without sending.
  */
@@ -106,6 +106,7 @@ function init(root: HTMLElement) {
           email: value('email'),
           city: value('city'),
           tool: value('tool'),
+          followUp: data.get('followUp') === 'on',
           source: readSource(),
           website: String(data.get('website') ?? ''),
           turnstileToken: token,

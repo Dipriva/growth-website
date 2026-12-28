@@ -17,6 +17,9 @@
  *
  * Changes of 2026-12-26, approved by Manuel the same day: "strategy session" became
  * "Tools Check" in two places, and the Owner Workshop list has its own section.
+ *
+ * Change of 2026-12-27, approved by Manuel the same day: the Owner Workshop list section says what
+ * the new box on the form is for. The box starts unticked.
  */
 import type { Lang } from './copy';
 
@@ -116,7 +119,7 @@ export const privacy: Record<Lang, Policy> = {
         blocks: [
           {
             kind: 'p',
-            text: 'If you ask to hear about the next Owner Workshop, we collect your name, city, email address and preferred language, the tool you name if you choose to, and the link or campaign that brought you to the page, when there is one. We use these details to plan the workshop and to write to you once, when the date and city are set. We do not use them for other emails. Cloudflare Turnstile checks that each request comes from a person, as described above. We keep the list for no more than 24 months.',
+            text: 'If you ask to hear about the next Owner Workshop, we collect your name, city, email address and preferred language, the tool you name if you choose to, and the link or campaign that brought you to the page, when there is one. We use these details to plan the workshop and to write to you when the date and city are set. If you tick the box on the form, we also email you about other ways we can help, such as the free Tools Check, our services and future workshops, and we keep the date and the wording you agreed to. You can unsubscribe at any time. If you do not tick it, we send no other emails. Cloudflare Turnstile checks that each request comes from a person, as described above. We keep the list for no more than 24 months.',
           },
         ],
       },
@@ -426,7 +429,7 @@ export const privacy: Record<Lang, Policy> = {
         blocks: [
           {
             kind: 'p',
-            text: 'Si usted pide que le avisemos del próximo Taller para Dueños de Negocio, recopilamos su nombre, su ciudad, su correo electrónico y su idioma preferido, la herramienta que mencione si así lo desea, y el enlace o la campaña que le trajo a la página, cuando lo hay. Usamos estos datos para planificar el taller y para escribirle una sola vez, cuando haya fecha y ciudad. No los usamos para otros correos. Cloudflare Turnstile verifica que cada solicitud provenga de una persona, como se describe arriba. Conservamos la lista por un máximo de 24 meses.',
+            text: 'Si usted pide que le avisemos del próximo Taller para Dueños de Negocio, recopilamos su nombre, su ciudad, su correo electrónico y su idioma preferido, la herramienta que mencione si así lo desea, y el enlace o la campaña que le trajo a la página, cuando lo hay. Usamos estos datos para planificar el taller y para escribirle cuando haya fecha y ciudad. Si marca la casilla del formulario, también le enviamos correos sobre otras formas en que podemos ayudarle, como la revisión gratuita, nuestros servicios y futuros talleres, y guardamos la fecha y el texto que aceptó. Puede darse de baja en cualquier momento. Si no la marca, no le enviamos otros correos. Cloudflare Turnstile verifica que cada solicitud provenga de una persona, como se describe arriba. Conservamos la lista por un máximo de 24 meses.',
           },
         ],
       },
