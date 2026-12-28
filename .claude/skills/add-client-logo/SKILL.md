@@ -163,7 +163,7 @@ git commit
 git push -u origin feature/client-logo-<slug>
 ```
 
-Open the PR against `main` with `gh pr create`. The repo is public, so embed images with raw URLs pinned to the commit: `https://raw.githubusercontent.com/mdipresreyes-lab/dipriva-website/<sha>/site/docs/client-logos/<file>.png`. The PR body has: summary, a processing table (slug, source size, output size, KB, crop box, sizeScale), the before and after preview, the screenshots of `/` and `/es/` at 375 and 1280 in light and dark, the gate and Lighthouse results, and anything not verified. End it with the Claude Code attribution line.
+Open the PR against `main` with `gh pr create`. The repo is public, so embed images with raw URLs pinned to the commit: `https://raw.githubusercontent.com/Dipriva/growth-website/<sha>/site/docs/client-logos/<file>.png`. The PR body has: summary, a processing table (slug, source size, output size, KB, crop box, sizeScale), the before and after preview, the screenshots of `/` and `/es/` at 375 and 1280 in light and dark, the gate and Lighthouse results, and anything not verified. End it with the Claude Code attribution line.
 
 ### 10. Merge and deploy (only when Manuel asks)
 

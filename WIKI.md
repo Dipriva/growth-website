@@ -1,11 +1,13 @@
-# dipriva-website wiki
+# growth-website wiki
+
+`AGENTS.md` comes first. This wiki is the background behind it. If the two disagree, `AGENTS.md` wins.
 
 ## Protocol
 
 Every AI working in this repo follows these steps before any task.
 
-1. Read this whole wiki first.
-2. Verify it against `git log` and the open PRs (`gh pr list --repo mdipresreyes-lab/dipriva-website`). Fix every disagreement before you start. The repo wins over the wiki.
+1. Read `AGENTS.md`, then this whole wiki.
+2. Verify it against `git log` and the open PRs (`gh pr list --repo Dipriva/growth-website`). Fix every disagreement before you start. The repo wins over the wiki.
 3. Update this wiki before ending any session that changed code, config or state.
 4. Sign and date-stamp every entry with agent name, machine, date and why. Format: `[2026-12-24, Claude Code on M5] Changed X because Y`. For a recorded fact, the why is its source.
 5. Keep this file under 200 lines. Shorten old Session log entries first.
@@ -65,6 +67,7 @@ This repo is public. Write only what may be public here.
 
 ## Locked decisions
 
+- [2026-12-27, Claude in the claude.ai app, cloud workspace] 2026-12-27: `AGENTS.md` comes before this wiki, here and in every Dipriva repo. It holds rules only and stays under 200 lines, and the notes stay here. Source: Manny, in the chat of December 27, 2026.
 - SUPERSEDED [2026-12-26, Claude in the claude.ai app, cloud workspace]: the new site speaks to owner-led businesses and names no company size. Source: the new homepage copy Manny reviewed on 2026-12-25. The original entry: [2026-12-24, Claude Code on M5] 2026-10-13: the audience is companies with 10 to 500 employees, larger ones welcome. Never write "10 to 50". Source: `docs/HANDOFF.md`, D1; `.claude/skills/publish-blog/SKILL.md`.
 - [2026-12-24, Claude Code on M5] 2026-10-13: the public contact is support@dipriva.com. Source: `docs/HANDOFF.md`, D4; commit c310cd2.
 - [2026-12-24, Claude Code on M5] 2026-10-13: Clarity and Google Ads stay in the privacy policy as "may use". Turning either on also means changing the consent banner. Source: `docs/HANDOFF.md`, D3.
@@ -81,6 +84,7 @@ This repo is public. Write only what may be public here.
 
 ## Current state
 
+- [2026-12-27, Claude in the claude.ai app, cloud workspace] This repo moves from Manny's personal account, where it was `mdipresreyes-lab/dipriva-website`, to the Dipriva organization as `growth-website`. The old address forwards. Never create a repo under the old name, because that cuts the forwarding for good. The Worker `dipriva-site` and the web address keep their names. Written before the move, to be merged after it. Source: Manny, in the chat of December 27, 2026.
 - [2026-12-24, Claude Code on M5] Live since 2026-10-13. A merge to `main` that touches the site or blog has deployed itself since 2026-11-01. The latest deploy succeeded on 2026-12-24. Source: `docs/HANDOFF.md`, commit 6006c4f, the workflow runs.
 - [2026-12-24, Claude Code on M5] 16 posts in English and 16 in Spanish. The newest is the insurer AI checklist, merged 2026-12-24.
 - [2026-12-26, Claude in the claude.ai app, cloud workspace] The new site is live since 2026-12-26, 9:37 a.m. Detroit time, through pull request 44, which also closed 36 and 43. The deploy and its live smoke test passed. 37 (one diagram per post) is still open and touches posts that 44 edited, so expect a small conflict there. Source: the run of "Deploy production site" on f4a0b5f.
@@ -109,6 +113,7 @@ This repo is public. Write only what may be public here.
 
 ## Gotchas
 
+- [2026-12-27, Claude in the claude.ai app, cloud workspace] **The way back changes with the move.** GitHub does not forward a GitHub Pages site when a repo changes owner, so do not count on the old copy below after the move. Use Cloudflare's own rollback: Workers & Pages, `dipriva-site`, Deployments, Rollback. Source: https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository and https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/, read 2026-12-27.
 - [2026-12-24, Claude Code on M5] To roll back the site, delete the route `www.dipriva.com/*` from the Worker `dipriva-site`. The old GitHub Pages site answers again within seconds, without anything published since the launch. Source: `.github/workflows/site-production-deploy.yml`.
 - [2026-12-24, Claude Code on M5] `main` is protected. Every change needs a pull request and a green `build` check, with no review required. Source: the repository ruleset, read 2026-12-24.
 - FIXED [2026-12-26, Claude in the claude.ai app, cloud workspace]: `site/README.md` and the publishing skill now say that `main` deploys.
@@ -120,6 +125,7 @@ This repo is public. Write only what may be public here.
 
 ## Session log
 
+- [2026-12-27, Claude in the claude.ai app, cloud workspace] Put the rules in `AGENTS.md`, made `CLAUDE.md` one line that loads it, and wrote down the new address and the manager (Growth), because Manny is moving Dipriva's repos to one organization and wants `AGENTS.md` first. Checked this wiki against `git log` and the open pull requests first. One address changed in `.claude/skills/add-client-logo/SKILL.md`. No page changed and nothing was deployed.
 - [2026-12-26, Claude in the claude.ai app, cloud workspace] Added the at-a-glance table of the new site, because Manny asked for the new website, tone and brand to be documented. Checked it against the live homepage, `site/src/lib` and `git log`; the only open pull request is 37. No page changed.
 - [2026-12-26, Claude in the claude.ai app, cloud workspace] Published the two terms pages (pull request 50) after Manny approved them. Live check: 195 passed. Both addresses are in Microsoft Bookings too, and customers can now book up to 30 days ahead instead of 14, because 14 days left only four open days over the holidays. Manny approved the four settings and signed in himself; checked on both public pages.
 - [2026-12-26, Claude in the claude.ai app, cloud workspace] Added the Direction section and the same rules in the publishing skill, because Manny asked for blogs to follow the new direction. Checked this wiki against `git log` and the open PRs first. No page changed.
