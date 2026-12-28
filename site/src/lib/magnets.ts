@@ -27,6 +27,9 @@ export const LEADS_ENDPOINT: string = IS_PRODUCTION
 /** The same Worker, the Owner Workshop list. */
 export const WORKSHOP_ENDPOINT: string = LEADS_ENDPOINT.replace(/\/lead$/, '/workshop');
 
+/** The same Worker, the unsubscribe button. */
+export const STOP_ENDPOINT: string = LEADS_ENDPOINT.replace(/\/lead$/, '/unsubscribe');
+
 export const TURNSTILE_SITE_KEY: string = IS_PRODUCTION
   ? PRODUCTION_SITE_KEY
   : (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? TEST_SITE_KEY);

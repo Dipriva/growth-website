@@ -298,6 +298,7 @@ Mechanics documentation, from Google Search Central and llmstxt.org (check curre
 | `/about/manuel-dipres` | `proof-points.json` source URL | Built |
 | `/privacy` | LinkedIn and Meta app review | Built (D8 approved) |
 | `/unsubscribe/?t=` | dipriva-growth emails | Built, byte copy |
+| `/stop-emails/?id=`, `/es/no-mas-correos/?id=` | Every email to a person on the Owner Workshop list or a download list. The links are made in `growth-social`, `worker/leads` | Built, noindex, no analytics |
 | `/client_form` | Client onboarding | Built, noindex |
 | `/downloads/*` (12) | Lead form success state | Built |
 | `/blog/<slug>` (8, plus 1 redirect) | LinkedIn Featured, past shares | Built |

@@ -39,6 +39,8 @@ export const paths = {
   freeTools: { en: '/free-tools/', es: '/es/recursos-gratis/' },
   accessibility: { en: '/accessibility/', es: '/es/accesibilidad/' },
   terms: { en: '/terms/', es: '/es/terminos/' },
+  /** Where the unsubscribe link in our emails lands. Written into every email, so it never changes. */
+  stopEmails: { en: '/stop-emails/', es: '/es/no-mas-correos/' },
 } as const;
 
 export const schedulePath = (lang: Lang = 'en') => paths.schedule[lang];

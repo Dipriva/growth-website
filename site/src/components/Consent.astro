@@ -9,9 +9,11 @@ import { IS_PRODUCTION, paths } from '../lib/site';
 
 interface Props {
   lang: Lang;
+  /** False on a page where nothing is measured. The box does not open by itself there. */
+  analytics?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, analytics = true } = Astro.props;
 const GA4_ID = 'G-GBW7DQ6T7V';
 
 const t = {
@@ -39,7 +41,8 @@ const t = {
   role="dialog"
   aria-live="polite"
   aria-label={t.label}
-  data-ga={IS_PRODUCTION ? GA4_ID : ''}
+  data-ga={IS_PRODUCTION && analytics ? GA4_ID : ''}
+  data-ask={analytics ? 'yes' : 'no'}
   hidden
 >
   <p class="text-sm leading-relaxed">
@@ -115,7 +118,7 @@ const t = {
     let opener: HTMLElement | null = null;
     const choice = read();
     if (choice === 'accepted') loadAnalytics();
-    else if (choice === null) box.hidden = false;
+    else if (choice === null && box.dataset.ask === 'yes') box.hidden = false;
 
     box.addEventListener('click', (event) => {
       const value = (event.target as HTMLElement).closest<HTMLElement>('[data-consent]')?.dataset.consent;

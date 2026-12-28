@@ -30,7 +30,7 @@ if (!fs.existsSync(dist)) {
 }
 
 // Pages that must stay out of search even in production.
-const NOINDEX = new Set(['/client_form/', '/es/formulario-de-cliente/', '/unsubscribe/', '/instagram/', '/es/instagram/', '/facebook/', '/es/facebook/']);
+const NOINDEX = new Set(['/client_form/', '/es/formulario-de-cliente/', '/unsubscribe/', '/stop-emails/', '/es/no-mas-correos/', '/instagram/', '/es/instagram/', '/facebook/', '/es/facebook/']);
 
 let failures = 0;
 let checks = 0;
@@ -148,7 +148,7 @@ if (production && /Disallow:\s*\/\s*$/m.test(robotsTxt.split('User-agent: Bytesp
 else if (!production && !/Disallow:\s*\/\s*$/m.test(robotsTxt)) fail('QA robots.txt should block everything');
 else ok();
 const sitemap = await (await get(base + '/sitemap-0.xml')).text();
-for (const hidden of ['/client_form/', '/es/formulario-de-cliente/', '/unsubscribe/', '/instagram/', '/es/instagram/', '/facebook/', '/es/facebook/']) {
+for (const hidden of ['/client_form/', '/es/formulario-de-cliente/', '/unsubscribe/', '/stop-emails/', '/es/no-mas-correos/', '/instagram/', '/es/instagram/', '/facebook/', '/es/facebook/']) {
   if (sitemap.includes(hidden)) fail(`sitemap lists ${hidden}`);
   else ok();
 }
@@ -174,6 +174,8 @@ if (redirects) {
     ['/es/nosotros/manuel-dipres/', 301, '/es/nosotros/'],
     ['/blog/architect-the-micro-multinational-scaling-global-enterprise-without-headcount-drag/', 301, '/blog/operational-capacity-architecture-decoupling-headcount-b2b-scale/'],
     ['/unsubscribe/?t=000000000000.00000000000000000000', 200, null],
+    ['/stop-emails?id=00000000-0000-0000-0000-000000000000', 301, '/stop-emails/?id=00000000-0000-0000-0000-000000000000'],
+    ['/es/no-mas-correos?id=00000000-0000-0000-0000-000000000000', 301, '/es/no-mas-correos/?id=00000000-0000-0000-0000-000000000000'],
     ['/es', 301, '/es/'],
     ['/sitemap.xml', 301, '/sitemap-index.xml'],
     ['/agent.txt', 301, '/agents.txt'],
