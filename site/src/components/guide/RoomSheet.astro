@@ -1,0 +1,104 @@
+---
+/**
+ * One room: the job, what the owner would open (with the one line that needs a person), and the
+ * page both sides agree on. Every example is labelled as a sample.
+ */
+import Icon from '../Icon.astro';
+import JobPicks from './JobPicks.astro';
+import type { Lang } from '../../lib/copy';
+import { guide } from '../../lib/guide';
+
+interface Props {
+  lang: Lang;
+  index: number;
+}
+
+const { lang, index } = Astro.props;
+const g = guide[lang];
+const room = g.rooms[index];
+const t = g.labels;
+---
+
+<section id={room.id} class="sheet-room" aria-labelledby={`${room.id}-title`} data-panel>
+  <h3 id={`${room.id}-title`} class="max-w-[24ch] font-display text-[clamp(1.75rem,3.1vw,2.5rem)] leading-[1.12] font-semibold tracking-[-0.012em]">
+    <span class="font-medium text-muted">{room.name}.</span>{' '}{room.title}
+  </h3>
+  <p class="lede mt-4 max-w-[60ch]">{room.body}</p>
+
+  <div class="papers mt-7 grid gap-4">
+    <figure class="band flex flex-col rounded-[20px] border border-line p-6">
+      <figcaption class="flex items-start justify-between gap-4 border-b border-line pb-4">
+        <span class="flex items-start gap-3">
+          <span class="grid size-7 shrink-0 place-content-center rounded-lg bg-on-band font-display text-base leading-none font-semibold text-[#243248]" aria-hidden="true">D</span>
+          <span class="font-display text-[1.2rem] leading-snug font-semibold">{room.sample.title}</span>
+        </span>
+        <span class="shrink-0 pt-1 text-[0.82rem] text-muted">{t.sample}</span>
+      </figcaption>
+      <ul class="mt-4.5 mb-6 space-y-3.5 leading-snug">
+        {
+          room.sample.done.map((line) => (
+            <li class="flex gap-3">
+              <Icon name="check" size={17} class="mt-0.5 shrink-0 opacity-80" />
+              {line}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="needs mt-auto rounded-[13px] p-4 leading-snug">
+        <strong class="mb-1 block text-[0.85rem] font-semibold">{t.needs}</strong>
+        {room.sample.needs}
+      </p>
+    </figure>
+
+    <div class="card flex flex-col !rounded-[20px] p-6">
+      <dl>
+        {
+          t.rows.map((label, i) => (
+            <div class="border-t border-line py-3.5 first:border-t-0 first:pt-0">
+              <dt class="text-[0.85rem] text-muted">{label}</dt>
+              <dd class="mt-0.5 leading-snug font-medium">{room.rows[i]}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="mt-auto grid grid-cols-2 gap-5 pt-9 font-display text-[0.98rem] font-medium italic">
+        <span class="border-t border-ink pt-1.5">{t.you}</span>
+        <span class="border-t border-ink pt-1.5">Manuel Diprés</span>
+      </p>
+    </div>
+  </div>
+  {room.note && <p class="mt-4 max-w-[62ch] leading-relaxed text-muted">{room.note}</p>}
+
+  <div class="mt-8"><JobPicks legend={t.pick} jobs={room.jobs} room={room.name} index={index} /></div>
+</section>
+
+<style>
+  .sheet-room {
+    container-type: inline-size;
+  }
+  /* It takes focus only when a link or the Next button opens it, so a ring around the whole sheet would say nothing. */
+  .sheet-room:focus {
+    outline: none;
+  }
+  @container (min-width: 600px) {
+    .papers {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    }
+  }
+  /* The one line that waits for a person is the brightest thing on the sheet. */
+  .needs {
+    background: #e8e4d9;
+    color: #243248;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet-room[role='tabpanel'] {
+      animation: open-room 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+  }
+  @keyframes open-room {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+</style>

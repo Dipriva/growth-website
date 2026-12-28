@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
 import Actions from '../parts/Actions.astro';
 import Closing from '../parts/Closing.astro';
 import PageHero from '../parts/PageHero.astro';
 import Ways from '../parts/Ways.astro';
-import type { Lang } from '../../lib/copy';
+import { copy, type Lang } from '../../lib/copy';
 import { solutions } from '../../lib/help';
 import { breadcrumbs, paths, webPage } from '../../lib/site';
 
@@ -43,6 +44,10 @@ const schema = [webPage(path, c.meta, lang), breadcrumbs(lang, [{ label: c.crumb
         }
       </ul>
       <p class="reveal mt-10 max-w-[44ch] font-display text-[clamp(1.35rem,2.1vw,1.75rem)] leading-snug font-medium italic">{c.ai}</p>
+      <a href={paths.guide[lang]} class="link-arrow reveal mt-5">
+        {copy[lang].guide.link}
+        <Icon name="arrow" size={16} class="arrow" />
+      </a>
     </div>
   </section>
 

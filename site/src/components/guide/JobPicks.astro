@@ -1,0 +1,30 @@
+---
+/** The jobs of one room, to tick. What gets ticked fills the owner's list and stays in the page. */
+interface Props {
+  legend: string;
+  jobs: readonly string[];
+  /** The room's name, shown beside the job on the list. */
+  room: string;
+  /** Which room on the plan counts it. The foundation has none. */
+  index?: number;
+  wide?: boolean;
+}
+
+const { legend, jobs, room, index, wide = false } = Astro.props;
+---
+
+<fieldset>
+  <legend class="text-[1.04rem] font-semibold">{legend}</legend>
+  <ul class:list={['mt-3.5 grid gap-2.5 sm:grid-cols-2', wide && 'lg:grid-cols-4']}>
+    {
+      jobs.map((job) => (
+        <li>
+          <label class="pick h-full">
+            <input type="checkbox" autocomplete="off" data-job={job} data-room={room} data-index={index} />
+            {job}
+          </label>
+        </li>
+      ))
+    }
+  </ul>
+</fieldset>
