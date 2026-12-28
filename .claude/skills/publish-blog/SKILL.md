@@ -5,7 +5,7 @@ description: Turn Manuel's blog draft (written outside the repo in the 7-section
 
 # Publish a blog post
 
-Manuel writes the draft outside the repo. This skill turns it into two Markdown files that pass the blog gate and the site build, then opens a pull request. It never pushes to `main` and never publishes by itself: Manuel merges.
+Manuel writes the draft outside the repo. This skill turns it into two Markdown files that pass the blog gate and the site build, then opens a pull request. It never pushes to `main` and never merges. The checker, an automatic review, merges a post that passes every check, and the rest waits for Manuel.
 
 The Make.com pipeline that used to commit posts stopped on 2026-09-04. Nothing else writes to `content/blog/`.
 
