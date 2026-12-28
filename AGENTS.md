@@ -37,7 +37,7 @@ The website of Dipriva Consulting Group, https://www.dipriva.com, in English and
 - **The offer** is the free Tools Check, then the 90-Day Plan, the Private Build Session, or Setup and Monthly Care, with the Owner Workshop beside them. Never cut the line that says we tell people in writing when they don't need us.
 - **Past work is told in words.** No client is named in the text, and no client figure appears.
 - **Every page exists in English and Spanish.** Spanish says "tú" and is written fresh, not line by line. The privacy policy and the client intake form stay formal.
-- **The voice** is the `dipriva-brand` skill, and it wins over anything here. Tools Check is "Revisión de Herramientas Digitales" in Spanish.
+- **The voice and the look** are the brand standard of December 28, 2026: the `dipriva-brand` skill, the same text as `brand.md` in the private hq repo. It wins over anything here. Tools Check is "Revisión de Herramientas Digitales" in Spanish.
 - **One post answers one question** an owner would ask about a tool they already pay for. Every outside figure needs a source page with the exact sentence. Post addresses are permanent.
 - **Old addresses keep working.** `MOVED` in `site/src/lib/internalLinks.mjs` is the one list. The lead pages and `/schedule/` stay where they are, and every internal link ends in a slash.
 - **Never weaken the gates** in the build: brand, lead form, blog and accessibility. Every page passes the automatic WCAG 2.2 A and AA test.
@@ -63,6 +63,10 @@ npm run check:a11y
 **By itself.** A merge to `main` that touches `site/` or `content/blog/` is live a few minutes later, so a merge is a publication. The checker, an automatic review, merges notes and blog posts when every check passes. Manny merges everything else. A new English post is also shared on LinkedIn by `growth-social`. `main` is locked: every change needs a pull request and a green `build`.
 
 **To go back:** in Cloudflare, open Workers & Pages, `dipriva-site`, Deployments, and roll back to the version before.
+
+## When you finish
+
+Update `WIKI.md` if anything that is live changed, and sign the entry. Then follow "When you finish" in the private hq repo, so the plan knows.
 
 ## Who to tell
 
